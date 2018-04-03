@@ -1,6 +1,6 @@
 ## ModuleWeaver Class 
 
- * Should inherit from `BaseModuleWeaver`
+ * Inherit from `BaseModuleWeaver`
  * The class should be public, instance and not abstract.
  * Have an empty constructor.
 
