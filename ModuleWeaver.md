@@ -6,7 +6,7 @@
 
 For example the minimum class would look like this
 
-```
+```c#
 public class ModuleWeaver : BaseModuleWeaver
 {
     public override void Execute()
