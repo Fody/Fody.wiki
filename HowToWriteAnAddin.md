@@ -10,13 +10,14 @@ To benefit from of all the functionality, you have to follow this naming convent
 | Weaver project Name: | MyAddin.Fody |
 | Weaver runtime project name: | MyAddin |
 
+
 ## Building a weaver from the scratch
 
 Create a solution with two projects, a `Directory.Build.props` file and an `appveyor.yml` file:
 
 ![Sample-Solution1.png](Sample-Solution1.png)
 
-- In this sample the '.props' have been splitted into two files, to have the project independent settings separated.
+ * In this sample the '.props' have been splitted into two files, to have the project independent settings separated.
 
 ---
 MyAddin.csproj: 
@@ -32,8 +33,12 @@ MyAddin.csproj:
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FodyPackaging" Version="3.2.17" PrivateAssets="All"/>
-    <PackageReference Include="Fody" Version="3.2.17" PrivateAssets="None"/>
+    <PackageReference Include="FodyPackaging"
+                      Version="3.2.17"
+                      PrivateAssets="All"/>
+    <PackageReference Include="Fody"
+                      Version="3.2.17"
+                      PrivateAssets="None"/>
   </ItemGroup>
 
 </Project>
@@ -52,7 +57,8 @@ MyAddin.Fody.csproj:
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FodyHelpers" Version="3.2.17" />
+    <PackageReference Include="FodyHelpers"
+                     Version="3.2.17" />
   </ItemGroup>
 
 </Project>
@@ -67,7 +73,7 @@ Directory.Build.props
 <Project>
 
   <PropertyGroup>
-    <Copyright>Copyright � Me 2018. Distributed under the MIT License.</Copyright>
+    <Copyright>Copyright Me 2018. Distributed under the MIT License.</Copyright>
     <Product>MyAddin.Fody</Product>
     <Version>1.0</Version>
     <Description>What my addin does.</Description>
@@ -147,11 +153,13 @@ artifacts:
 
 Now the scaffold has been set up. This solution creates a nuget package including all neccessary files.
 
+
 ## The weaver assembly
 
  * The weaver assembly is the assemly suffixed with ".Fody". 
  * It should not have any runtime dependencies (excluding Mono Cecil); runtime dependencies should be combined using e.g. [ILMerge](http://research.microsoft.com/en-us/people/mbarnett/ilmerge.aspx) and the `/Internalize` flag.
  * The assembly must contain a public class named 'ModuleWeaver'. The namespace does not matter.
+
 
 #### The ModuleWeaver Class 
 
@@ -159,20 +167,26 @@ Add a public class named 'ModuleWeaver', which derives from the `BaseModuleWeave
 
 See also [ModuleWeaver](ModuleWeaver)
 
+
 #### Configuration via FodyWeavers.xml
 
 This file exists at a project level in the users target project and is used to pass configuration to the 'ModuleWeaver'.
 
 So if the FodyWeavers.xml file contains the following
 
-    <?xml version="1.0" encoding="utf-8" ?>
-    <Weavers>
-      <Virtuosity MyProperty="PropertyValue"/>
-    </Weavers>
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<Weavers>
+  <Virtuosity MyProperty="PropertyValue"/>
+</Weavers>
+```
 
 The Config property of the ModuleWeaver will be an XElement containing
 
-    <Virtuosity MyProperty="PropertyValue"/>
+```xml
+<Virtuosity MyProperty="PropertyValue"/>
+```
+
 
 ### Supporting intellisense for FodyWeavers.xml
 
@@ -254,7 +268,6 @@ Fody will then combine all `.xcf` fragments with the weavers information to the 
 </xs:schema>
 ```
 
-## How to deploy Addins 
+## How to deploy Addins
 
 Addins are usually deployed as NuGet packages: [Deploying Addins As Nugets](DeployingAddinsAsNugets).
-

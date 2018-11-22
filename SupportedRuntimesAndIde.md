@@ -9,9 +9,12 @@ To build a project using Fody you will need:
 
 older versions of Visual Studio may still work, but are not actively supported.
 
-## Target framework 
+
+## Target framework
+
 
 ### General considerations
+
 The target framework that you build your project against only limits the types and methods you can use to 
 the ones provided by this framework - no less and no more. It does not limit you to run on any newer framework. 
 It even does not provide any means to prohibit running on an older framework!
@@ -23,11 +26,13 @@ For example MSBuild 15 guarantees to run on .Net4.6
 
 ```xml
 <startup useLegacyV2RuntimeActivationPolicy="true">
-  <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6" />
+  <supportedRuntime version="v4.0"
+                    sku=".NETFramework,Version=v4.6" />
 </startup>
 ```
 
 Now when writing a build task, you could set the target framework of your assembly to 4.7, with the following impact:
+
 - as long as you don't use any type or method introduced after 4.6, that will work great always.
 - if you use anything introduced in 4.7, and the target machine has installed 4.7, that will work fine, too.
 - however if you use anything introduced in 4.7, and the target machine has installed only 4.6, MSBuild will start, 
@@ -50,6 +55,7 @@ while e.g. weavers dealing with async patterns definitely require at least Net4.
 However what target frameworks are supported by a weaver is up to the designer of the individual weaver. 
 Since extending the range of supported framworks might introduce extra overhead, 
 not all possible framework versions might be actively supported.
+
 
 ### Design guidelines for writing weavers
 
@@ -80,11 +86,3 @@ make sure it covers enough of your code to be meaningful.
 If some user has a project that targets framework version X.0 and has already used your weaver, 
 NuGet will mess up the whole project when trying to update a weaver that longer supports version X.0, 
 leaving the users project in an unrecoverable state with mixed netclassic and netstandard references!
-
-
-
-
-
-
-
-

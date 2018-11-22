@@ -8,7 +8,7 @@ http://msdn.microsoft.com/en-us/library/t50z2hka.aspx
 
 An example use case of this is to force Fody to run after CodeContracts.
 
-```
+```xml
 <PropertyGroup>
   <FodyDependsOnTargets>
     CodeContractRewrite

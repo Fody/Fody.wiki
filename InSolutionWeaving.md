@@ -2,11 +2,14 @@
 
 This pattern is deprecated. Instead provide a `WeaverFiles` item as described in [Addin Search Strategies](AddinSearchPaths)
 
+
 ## How to write weaving code inside a solution.
+
 
 ## Introduction
 
 Often it is necessary to have weaving code specific to a solution. In this case it is desirable to have that code exist in the same solution it is editing.
+
 
 ## How to weave inside a solution 
 

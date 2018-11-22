@@ -7,12 +7,15 @@ Usually this is achieved by providing a `.props` file with the NuGet package wit
 ﻿<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
   <PropertyGroup>
-    <WeaverRuntimeToken Condition="$(MSBuildRuntimeType) != 'Core'">netclassicweaver</WeaverRuntimeToken>
-    <WeaverRuntimeToken Condition="$(MSBuildRuntimeType) == 'Core'">netstandardweaver</WeaverRuntimeToken>
+    <WeaverRuntimeToken
+        Condition="$(MSBuildRuntimeType) != 'Core'">netclassicweaver</WeaverRuntimeToken>
+    <WeaverRuntimeToken
+        Condition="$(MSBuildRuntimeType) == 'Core'">netstandardweaver</WeaverRuntimeToken>
   </PropertyGroup>
 
   <ItemGroup>
-    <WeaverFiles Include="$(MsBuildThisFileDirectory)..\$(WeaverRuntimeToken)\$(MSBuildThisFileName).dll" />
+    <WeaverFiles
+        Include="$(MsBuildThisFileDirectory)..\$(WeaverRuntimeToken)\$(MSBuildThisFileName).dll" />
   </ItemGroup>
 
 </Project>
@@ -30,7 +33,8 @@ to any project that needs to consume it:
 
 ```xml
 <ItemGroup>
-  <WeaverFiles Include="$(SolutionDir)SampleWeaver.Fody\bin\$(Configuration)\Net46\SampleWeaver.Fody.dll" />
+  <WeaverFiles
+      Include="$(SolutionDir)SampleWeaver.Fody\bin\$(Configuration)\Net46\SampleWeaver.Fody.dll" />
 </ItemGroup>
 ```
 
@@ -38,12 +42,12 @@ to any project that needs to consume it:
 
 #### Legacy strategies
 
-Leagacy Weavers that are listed in the `FodyWeavers.xml` file, but don't expose the `WeaverFiles` 
+Legacy Weavers that are listed in the `FodyWeavers.xml` file, but don't expose the `WeaverFiles` 
 MSBuild item, are located using a simple directory search.
 
 The following directories are searched for legacy Weavers
 
- * Nuget Package directories
+ * NuGet Package directories
  * SolutionDir/Tools
  * A project in the solution named 'Weavers'. See [InSolutionWeaving](InSolutionWeaving)
 

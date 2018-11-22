@@ -1,41 +1,56 @@
 # Weaving Task Options
 
-## AssemblyPath 
+
+## AssemblyPath
 
 The path to the assembly to process. 
 
 *Required*
 
-    <Fody.WeavingTask ... AssemblyPath="@(IntermediateAssembly)" />
+```xml
+<Fody.WeavingTask ... AssemblyPath="@(IntermediateAssembly)" />
+```
 
-## SolutionDir 
+
+## SolutionDir
 
 The path to the directory containing the solution. 
 
 *Required*
 
-    <Fody.WeavingTask ... SolutionDir="$(SolutionDir)" />
+```xml
+<Fody.WeavingTask ... SolutionDir="$(SolutionDir)" />
+```
 
-## ProjectPath 
+
+## ProjectPath
 
 The path to the current project file. 
 
 *Required*
 
-    <Fody.WeavingTask ... ProjectPath="$(ProjectPath)" />
+```xml
+<Fody.WeavingTask ... ProjectPath="$(ProjectPath)" />
+```
 
-## References 
+
+## References
 
 A comma separated list of paths to assembly references. 
 
 *Required*
 
-    <Fody.WeavingTask ... References="@(ReferencePath)" />
+```xml
+<Fody.WeavingTask ... References="@(ReferencePath)" />
+```
 
-## KeyFilePath 
+
+## KeyFilePath
 
 The path to the strong name key of the assembly. 
 
 *Optional.* Uses the 'AssemblyOriginatorKeyFile' and 'SignAssembly' nodes of the target project to attempt to derive the path.
 
-    <Fody.WeavingTask ... KeyFilePath="$(SolutionDir)MyKeyFil.snk" />
+```xml
+<Fody.WeavingTask ... KeyFilePath="$(SolutionDir)MyKeyFil.snk" />
+```
