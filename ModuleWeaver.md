@@ -18,8 +18,7 @@ public class ModuleWeaver : BaseModuleWeaver
 
     public override IEnumerable<string> GetAssembliesForScanning()
     {
-        yield return "mscorlib";
-        yield return "System";
+        yield break;
     }
 }
 ```

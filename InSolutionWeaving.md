@@ -1,4 +1,8 @@
-# How to write weaving code inside a solution.
+# Deprecated
+
+This pattern is deprecated. Instead provide a `WeaverFiles` item as described in [Addin Search Strategies](AddinSearchPaths)
+
+## How to write weaving code inside a solution.
 
 ## Introduction
 
