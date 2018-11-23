@@ -9,6 +9,7 @@ To build a project using Fody you will need:
 
 older versions of Visual Studio may still work, but are not actively supported.
 
+Visual Studio 2015 test build: [![Build status](https://ci.appveyor.com/api/projects/status/il2a2be1xn18y7sb?svg=true)](https://ci.appveyor.com/project/tom-englert/fodyintegrationtest)
 
 ## Target framework
 
