@@ -9,7 +9,7 @@ To build a project using Fody you will need:
 
 older versions of Visual Studio may still work, but are not actively supported.
 
-Compatibility test builds:Compatibility test builds:
+Compatibility test builds:
 - Visual Studio 2015: ![Build status](https://tom-englert.visualstudio.com/Open%20Source/_apis/build/status/FodyIntegration2015)
 - Visual Studio 2013: ![Build status](https://tom-englert.visualstudio.com/Open%20Source/_apis/build/status/FodyIntegration2013)
 - Visual Studio 2012: ![Build status](https://tom-englert.visualstudio.com/Open%20Source/_apis/build/status/FodyIntegration2012)
