@@ -17,7 +17,7 @@ Add a build constant with the value of `FodyVerifyAssembly`
 To send ignore codes to PeVerify use `VerifyIgnoreCodes`.
 
 ```xml
-<Weavers VerifyAssembly="true
+<Weavers VerifyAssembly="true"
          VerifyIgnoreCodes="0x80131869">
   <Anotar.Custom />
 </Weavers>
