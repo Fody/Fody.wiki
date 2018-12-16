@@ -4,6 +4,7 @@
  * [Configuration](Configuration)
  * [Deploying Addins As NuGets](DeployingAddinsAsNugets)
  * [How To Write An Addin](HowToWriteAnAddin)
+ * [In Solution Weaving](InSolutionWeaving)
  * [Module Weaver](ModuleWeaver)
  * [Mono Support](Mono)
  * [Pdb Re-Writing And Debugging](PdbReWritingAndDebugging)
