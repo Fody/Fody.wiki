@@ -28,7 +28,7 @@ However if you want to achieve something special, you may provide your own imple
 The important part here is to provide an item named `WeaverFiles` that points to the location of the weaver assembly 
 somewhere in the build chain. 
 
-To e.g. replace the legacy `SolutionDir/Tool` or [InSolutionWeaving](InSolutionWeaving) patterns, just add the `WeaverFiles` item 
+To e.g. replace the legacy `SolutionDir/Tool` or [InSolutionWeaving](InSolutionWeaving) conventions, just add the `WeaverFiles` item 
 to any project that needs to consume it:
 
 ```xml
